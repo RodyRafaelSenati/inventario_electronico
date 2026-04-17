@@ -34,20 +34,6 @@ const createProduct = (req, res) => {
     });
 };
 
-const getProducts = (req, res) => {
-    const query = `SELECT * FROM productos`;
-
-    db.all(query, [], (err, rows) => {
-        if (err) {
-            return res.status(500).json({
-                error: 'Error al obtener productos'
-            });
-        }
-
-        res.json(rows);
-    });
-};
-
 // Actualizar producto
 const updateProduct = (req, res) => {
     const { id } = req.params;
@@ -109,9 +95,34 @@ const deleteProduct = (req, res) => {
     });
 };
 
+// Obtener productos (con búsqueda opcional)
+const getProducts = (req, res) => {
+    const { nombre } = req.query;
+
+    let query = `SELECT * FROM productos`;
+    let params = [];
+
+    if (nombre) {
+        query += ` WHERE LOWER(nombre) LIKE LOWER(?)`;
+        params.push(`%${nombre}%`);
+    }
+
+    query += ` ORDER BY id DESC`;
+
+    db.all(query, params, (err, rows) => {
+        if (err) {
+            return res.status(500).json({
+                error: 'Error al obtener productos'
+            });
+        }
+
+        res.json(rows);
+    });
+};
+
 module.exports = {
     createProduct,
-    getProducts,
     updateProduct,
-    deleteProduct
+    deleteProduct,
+    getProducts
 };
