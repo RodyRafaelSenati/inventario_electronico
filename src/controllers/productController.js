@@ -48,7 +48,44 @@ const getProducts = (req, res) => {
     });
 };
 
+// Actualizar producto
+const updateProduct = (req, res) => {
+    const { id } = req.params;
+    const { nombre, descripcion, precio, stock } = req.body;
+
+    if (!nombre || !precio || stock == null) {
+        return res.status(400).json({
+            error: 'Nombre, precio y stock son obligatorios'
+        });
+    }
+
+    const query = `
+        UPDATE productos
+        SET nombre = ?, descripcion = ?, precio = ?, stock = ?
+        WHERE id = ?
+    `;
+
+    db.run(query, [nombre, descripcion, precio, stock, id], function (err) {
+        if (err) {
+            return res.status(500).json({
+                error: 'Error al actualizar producto'
+            });
+        }
+
+        if (this.changes === 0) {
+            return res.status(404).json({
+                error: 'Producto no encontrado'
+            });
+        }
+
+        res.json({
+            message: 'Producto actualizado'
+        });
+    });
+};
+
 module.exports = {
     createProduct,
-    getProducts
+    getProducts,
+    updateProduct
 };

@@ -1,7 +1,10 @@
 const express = require('express');
 const router = express.Router();
 
-const { createProduct, getProducts } = require('../controllers/productController');
+const { createProduct, getProducts, updateProduct } = require('../controllers/productController');
+
+// UPDATE
+router.put('/productos/:id', updateProduct);
 
 // CREATE
 router.post('/productos', createProduct);
