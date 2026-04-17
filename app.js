@@ -1,4 +1,6 @@
 const express = require('express');
+require('./src/db/init');
+
 const app = express();
 
 app.use(express.json());
