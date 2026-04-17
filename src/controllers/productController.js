@@ -84,8 +84,34 @@ const updateProduct = (req, res) => {
     });
 };
 
+// Eliminar producto
+const deleteProduct = (req, res) => {
+    const { id } = req.params;
+
+    const query = `DELETE FROM productos WHERE id = ?`;
+
+    db.run(query, [id], function (err) {
+        if (err) {
+            return res.status(500).json({
+                error: 'Error al eliminar producto'
+            });
+        }
+
+        if (this.changes === 0) {
+            return res.status(404).json({
+                error: 'Producto no encontrado'
+            });
+        }
+
+        res.json({
+            message: 'Producto eliminado'
+        });
+    });
+};
+
 module.exports = {
     createProduct,
     getProducts,
-    updateProduct
+    updateProduct,
+    deleteProduct
 };
