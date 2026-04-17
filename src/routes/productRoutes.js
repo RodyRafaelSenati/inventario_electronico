@@ -1,9 +1,12 @@
 const express = require('express');
 const router = express.Router();
 
-const { createProduct } = require('../controllers/productController');
+const { createProduct, getProducts } = require('../controllers/productController');
 
-// Ruta para crear producto
+// CREATE
 router.post('/productos', createProduct);
+
+// READ
+router.get('/productos', getProducts);
 
 module.exports = router;
